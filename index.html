@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Irrigation Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="auth" class="auth">
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <a href="#login" id="toLogin" class="auth-tab active">Login</a>
+                <a href="#register" id="toRegister" class="auth-tab">Register</a>
+            </div>
+            <section id="auth-login" class="auth-view active">
+                <h2>Welcome back</h2>
+                <form id="loginForm" class="form">
+                    <label>
+                        Email
+                        <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="username" required />
+                    </label>
+                    <label>
+                        Password
+                        <input id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password" required />
+                    </label>
+                    <button type="submit" class="btn primary">Login</button>
+                </form>
+            </section>
+            <section id="auth-register" class="auth-view">
+                <h2>Create account</h2>
+                <form id="registerForm" class="form">
+                    <label>
+                        Full Name
+                        <input id="regName" type="text" placeholder="Your full name" autocomplete="name" required />
+                    </label>
+                    <label>
+                        Address
+                        <input id="regAddress" type="text" placeholder="Street, City" autocomplete="street-address" required />
+                    </label>
+                    <label>
+                        Email
+                        <input id="regEmail" type="email" placeholder="you@example.com" autocomplete="username" required />
+                    </label>
+                    <label>
+                        Password
+                        <input id="regPassword" type="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required />
+                    </label>
+                    <label>
+                        Confirm Password
+                        <input id="regPassword2" type="password" placeholder="Repeat password" autocomplete="new-password" minlength="6" required />
+                    </label>
+                    <button type="submit" class="btn primary">Create account</button>
+                </form>
+            </section>
+        </div>
+    </div>
+    <header class="topbar">
+        <button id="sidebarToggle" class="icon-button" aria-label="Toggle navigation">☰</button>
+        <h1 class="app-title">Smart Irrigation</h1>
+        <div class="topbar-actions">
+            <button id="themeToggle" class="icon-button" aria-label="Toggle theme">🌙</button>
+            <div id="userMenu" class="user-menu" style="display:none;">
+                <span class="subtle user-name"></span>
+                <button id="logoutBtn" class="btn">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-shell" style="display:none;">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">Navigation</div>
+                <ul class="nav-list">
+                    <li><a href="#zones" data-view="zones" class="nav-link active">Zones</a></li>
+                    <li><a href="#sensors" data-view="sensors" class="nav-link">Sensors</a></li>
+                    <li><a href="#schedule" data-view="schedule" class="nav-link">Schedule</a></li>
+                    <li><a href="#analytics" data-view="analytics" class="nav-link">Analytics</a></li>
+                    <li><a href="#alerts" data-view="alerts" class="nav-link">Alerts</a></li>
+                    <li><a href="#profile" data-view="profile" class="nav-link">Profile</a></li>
+                    <li><a href="#settings" data-view="settings" class="nav-link">Settings</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main id="main" class="main">
+            <section id="view-zones" class="view active" aria-labelledby="Zones">
+                <h2>Zones</h2>
+                <div class="controls" style="margin-bottom:12px;">
+                    <input id="zonesFilter" type="search" placeholder="Filter zones..." style="flex:1;" />
+                    <button id="startAll" class="btn primary">Start All</button>
+                    <button id="stopAll" class="btn">Stop All</button>
+                </div>
+                <div id="zonesGrid" class="grid"></div>
+            </section>
+
+            <section id="view-sensors" class="view" aria-labelledby="Sensors">
+                <h2>Sensors</h2>
+                <div class="controls" style="margin-bottom:12px;">
+                    <input id="sensorsFilter" type="search" placeholder="Filter sensors..." style="flex:1;" />
+                </div>
+                <div id="sensorsGrid" class="grid"></div>
+            </section>
+
+            <section id="view-schedule" class="view" aria-labelledby="Schedule">
+                <h2>Schedule</h2>
+                <div id="scheduleContainer"></div>
+            </section>
+
+            <section id="view-analytics" class="view" aria-labelledby="Analytics">
+                <h2>Analytics</h2>
+                <canvas id="usageChart" width="400" height="200" aria-label="Water usage chart" role="img"></canvas>
+            </section>
+
+            <section id="view-alerts" class="view" aria-labelledby="Alerts">
+                <h2>Alerts</h2>
+                <div class="controls" style="margin-bottom:12px;">
+                    <button id="alertsClearAll" class="btn">Clear All</button>
+                </div>
+                <ul id="alertsList" class="list"></ul>
+            </section>
+
+            <section id="view-settings" class="view" aria-labelledby="Settings">
+                <h2>Settings</h2>
+                <form id="settingsForm" class="form">
+                    <label>
+                        System Name
+                        <input type="text" id="systemName" placeholder="Smart Irrigation" />
+                    </label>
+                    <label>
+                        Units
+                        <select id="units">
+                            <option value="metric">Metric</option>
+                            <option value="imperial">Imperial</option>
+                        </select>
+                    </label>
+                    <button type="submit">Save</button>
+                </form>
+                <div class="card" style="margin-top:16px;">
+                    <div class="card-header"><h3 class="card-title">Data</h3></div>
+                    <div class="card-body">
+                        <div class="controls">
+                            <button id="exportBtn" class="btn">Export State</button>
+                            <input id="importFile" type="file" accept="application/json" style="display:none;" />
+                            <button id="importBtn" class="btn">Import State</button>
+                        </div>
+                        <div class="subtle">Export downloads a JSON snapshot. Import replaces your current state.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-profile" class="view" aria-labelledby="Profile">
+                <h2>Profile</h2>
+                <form id="profileForm" class="form">
+                    <label>
+                        Full Name
+                        <input id="profileName" type="text" placeholder="Your full name" required />
+                    </label>
+                    <label>
+                        Address
+                        <input id="profileAddress" type="text" placeholder="Street, City" required />
+                    </label>
+                    <label>
+                        Email (read-only)
+                        <input id="profileEmail" type="email" disabled />
+                    </label>
+                    <button type="submit" class="btn primary">Save Profile</button>
+                </form>
+                <div class="card" style="margin-top:16px;">
+                    <div class="card-header"><h3 class="card-title">Change Password</h3></div>
+                    <div class="card-body">
+                        <form id="passwordForm" class="form">
+                            <label>
+                                Current Password
+                                <input id="currentPassword" type="password" autocomplete="current-password" required />
+                            </label>
+                            <label>
+                                New Password
+                                <input id="newPassword" type="password" minlength="6" autocomplete="new-password" required />
+                            </label>
+                            <label>
+                                Confirm New Password
+                                <input id="newPassword2" type="password" minlength="6" autocomplete="new-password" required />
+                            </label>
+                            <button type="submit" class="btn">Update Password</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <template id="zone-card-template">
+        <div class="card zone-card">
+            <div class="card-header">
+                <h3 class="card-title"></h3>
+                <span class="badge status-badge">OFF</span>
+            </div>
+            <div class="card-body">
+                <div class="metrics">
+                    <div>Moisture: <span class="moisture">--</span>%</div>
+                    <div>Flow: <span class="flow">--</span> L/min</div>
+                </div>
+                <div class="controls">
+                    <button class="btn primary toggle-btn">Start</button>
+                    <button class="btn" data-action="details">Details</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="sensor-card-template">
+        <div class="card sensor-card">
+            <div class="card-header">
+                <h3 class="card-title"></h3>
+                <span class="subtle">Last update: <span class="last-update">--</span></span>
+            </div>
+            <div class="card-body">
+                <div class="metrics">
+                    <div>Soil Moisture: <span class="soil">--</span>%</div>
+                    <div>Temperature: <span class="temp">--</span>°</div>
+                    <div>Humidity: <span class="hum">--</span>%</div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
